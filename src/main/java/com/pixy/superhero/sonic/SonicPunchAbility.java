@@ -319,7 +319,6 @@ public final class SonicPunchAbility implements Ability {
                 if (h.lengthSquared() < 1e-4) h = new Vec3d(1, 0, 0);
                 h = h.normalize();
                 target.setVelocity(h.multiply(cfg.knockbackHorizontal).add(0, cfg.knockbackVertical, 0));
-                target.velocityModified = true;
                 target.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(target));
                 target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 20, 1)); // brief stagger
             }
